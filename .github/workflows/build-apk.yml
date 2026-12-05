@@ -14,7 +14,7 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.47.9'
           channel: 'stable'
       - name: Accept Android licences
         run: yes | flutter doctor --android-licenses
@@ -23,7 +23,7 @@ jobs:
       - name: Install Flet
         run: pip install flet
       - name: Build APK
-        run: flet build apk --org com.dyto.ai --verbose
+        run: flet build apk --org com.dyto.ai --yes --verbose
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

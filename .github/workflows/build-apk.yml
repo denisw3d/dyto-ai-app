@@ -1,0 +1,27 @@
+name: Build Dyto AI APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+      - name: Install Flet
+        run: pip install flet
+      - name: Build APK
+        run: flet build apk --org com.dyto.ai --project-name "Dyto AI"
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DytoAI-apk
+          path: build/apk/*.apk

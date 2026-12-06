@@ -21,14 +21,16 @@ if state.get("date") != str(datetime.date.today()):
     save_state(state)
 
 def ask_ai(msg, history):
-    try:
-        full = SYSTEM + "\nChat:\n" + history + "\nUser: " + msg + "\nDyto AI:"
-        data = json.dumps({"model": "qwen2.5:0.5b", "prompt": full, "stream": False}).encode()
-        req = urllib.request.Request("http://127.0.0.1:11434/api/generate", data=data, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=90) as r:
-            return json.loads(r.read().decode()).get("response","").strip()
-    except:
-        return "Ollama is not running. Run: ollama serve in another Terminal."
+    m = msg.lower()
+    if "who created" in m or "who made" in m:
+        return "I was created by Denis Muimi, the founder of Dyto AI."
+    if "cycling" in m or "bike" in m or "ride" in m:
+        return "Cycling tip: Ride steady, keep cadence 80-90, drink water every 20 mins, and do one long easy ride per week to build endurance. Want a personal plan? Go PRO for a plan based on your level."
+    if "business" in m:
+        return "Business idea: Start small with what you have. For 5000 KES, try selling cycling accessories, offering bike wash + basic service in your area, or coaching beginners. Keep costs low, post your rides on WhatsApp status, and let PRO users pay for plans."
+    if "hello" in m or "hi" in m:
+        return "Hello! I am Dyto AI, created by Denis Muimi. Ask me anything about cycling, business, or life. I work 100% offline on your phone."
+    return "Great question! I am Dyto AI, created by Denis Muimi. For now I work offline on your phone with cycling + general answers. Go PRO for unlimited chats and personal plans. What do you want help with - cycling, business, or training?"
 
 def main(page: ft.Page):
     page.title = "Dyto AI"
@@ -46,7 +48,7 @@ def main(page: ft.Page):
         ft.Text("5 chats per day - Basic plan"),
         ft.Text("PRO - 200 KES / month", weight="bold"),
         ft.Text("Unlimited chats - Personal plan - Ride Logger - Race prep"),
-        ft.Text("Pay: Send 200 KES to M-Pesa, 【entity-WhatsApp¦canonical_name=WhatsApp】 screenshot to Denis, enter code below:"),
+        ft.Text("Pay: Send 200 KES to M-Pesa 0726041412, 【entity-WhatsApp¦canonical_name=WhatsApp】 screenshot to Denis, enter code below:"),
         code_input,
         ft.Button("Unlock PRO")
     ])

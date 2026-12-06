@@ -1,8 +1,15 @@
 [project]
 name = "dyto-ai"
 version = "1.0.0"
+description = "Dyto AI - General AI + Cycling Expert"
+requires-python = ">=3.11"
 dependencies = ["flet"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.flet]
 org = "com.dyto.ai"
 project-name = "Dyto AI"
+icon = "dyto_logo.png"

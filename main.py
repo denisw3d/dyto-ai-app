@@ -173,15 +173,9 @@ def main(page: ft.Page):
     def open_drawer(e):
         drawer.open = True
         page.update()
-    def on_photo_result(e):
-        if e.files:
-            chat.controls.append(ft.Text("You: [Photo] 📷 " + e.files[0].name))
-            chat.controls.append(ft.Text("Dyto AI (Cycling): I see your photo 📷. If flat, check inside tire for thorn 🌵. If chain, clean + lube 💧. Tell me what's wrong for a specific fix."))
-            page.update()
-    picker = ft.FilePicker(on_result=on_photo_result)
-    page.overlay.append(picker)
-    def pick_photo(e):
-        picker.pick_files(allow_multiple=False)
+        def pick_photo(e):
+        chat.controls.append(ft.Text("Dyto AI: 📷 Photo upload coming in V2.2! For now, type what you see in the photo - e.g. 'my tire is flat' or 'my chain is rusty' - and I will help you fix it. 🛠️"))
+        page.update()
     def voice_tap(e):
         chat.controls.append(ft.Text("Dyto AI: Voice coming in V2.2 🎤. For now use your keyboard mic to speak-to-text."))
         page.update()

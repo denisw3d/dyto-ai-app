@@ -138,7 +138,7 @@ def cycling_specialist(msg, st):
     level = st.get("level") or "beginner"
     goal = st.get("goal") or "get fitter"
     if "training" in m or "plan" in m:
-        return "CYCLING TRAINING PLAN - " + level + " (Goal: " + goal + "):\n\nWEEK 1-2 - Base:\nMon: Easy 45 min, Cadence 85\nWed: Intervals 5x2 min hard / 2 min easy\nSat: Long 90 min, Zone 2\nSun: Rest + Stretch\n\nWEEK 3-4 - Build:\nMon: Easy 60 min\nWed: Hills 6x3 min\nSat: Long 2 hrs\nSun: Rest\n\nRules: Drink every 20 min, Eat banana / energy bar on long ride, Sleep 7-8 hrs.\n\nTell me: How many days/week can you ride? I will make your personal 4-week plan."
+        return "CYCLING TRAINING PLAN - " + level + " (Goal: " + goal + "):\n\nWEEK 1-2 - Base:\nMon: Easy 45 min, Cadence 85\nWed: Intervals 5x2 min hard / 2 min easy\nSat: Long 90 min, Zone 2\nSun: Rest + Stretch\n\nWEEK 3-4 - Build:\nMon: Easy 60 min\nWed: Hills 6x3 min\nSat: Long 2 hrs\nSun: Rest\n\nRules: Drink every 20 min, Eat banana / energy bar on long ride, Sleep 7-8 hrs.\n\nTell me: How many days can you ride? I will make your personal 4-week plan."
     if "tire" in m or "tyre" in m or "pressure" in m:
         return "TIRE PRESSURE - Complete:\nRoad Bike: 80-100 PSI\nHybrid: 50-70 PSI\nMTB: 25-35 PSI\nGravel: 35-50 PSI\n\nCheck before EVERY ride. Low pressure = slow + puncture. High pressure = harsh + less grip.\n\nWhat bike do you have? I will give your exact pressure."
     if "flat" in m:

@@ -1,5 +1,5 @@
 [project]
-name = "dyto-ai"
+name = "Dytø AI"
 version = "2.4.0"
 description = "Dyto AI - General AI + Cycling Expert"
 requires-python = ">=3.11"

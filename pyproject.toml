@@ -1,6 +1,6 @@
 [project]
 name = "Dytø AI"
-version = "3.0.1"
+version = "3.0.2"
 description = "Dyto AI - General AI + Cycling Expert"
 requires-python = ">=3.11"
 dependencies = ["flet"]

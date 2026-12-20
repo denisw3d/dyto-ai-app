@@ -1,6 +1,8 @@
 import flet as ft
+from dyto_core.orchestrator import DytoOrchestrator
+from dyto_core.memory import MemoryManager
 import json, datetime, random
-MAX=10
+MAX=100
 def load():
     try:
         with open("dyto_state.json") as f: return json.load(f)
@@ -14,6 +16,7 @@ def ini(n):
     p=n.strip().split()
     return (p[0][0]+p[1][0]).upper() if len(p)>1 else n[:2].upper()
 S=load()
+DYTO = DytoOrchestrator()
 if S.get("date")!=str(datetime.date.today()):
     S["date"]=str(datetime.date.today()); S["chats"]=0; save(S)
 def farm(m,n):
@@ -46,19 +49,25 @@ def cyc(m,st):
     if "flat" in m: return "FLAT: Remove wheel, check tire for thorn, new tube, pump. Carry spare tube+pump+levers."
     if "race" in m: return "RACE: Week before easy only, eat carbs, sleep. Day: Eat 2h before, drink 500ml, warm 15min. During drink 20min, eat 45min."
     return "CYCLING: Training, Tire, Flat, Race, Maintenance. What do you want?"
-def brain(msg,st):
-    m=msg.lower(); n=st.get("name") or "Denis"
-    if "who created" in m or "who made" in m or "who built" in m or "creator" in m: return "I was created by Denis Muimi, founder of Dyto AI and Dyto Atelier Group."
-    if "denis muimi" in m: return "Denis Muimi is founder of Dyto AI and Dyto Atelier Group. Cyclist from Kenya, building Dyto AI - General AI + Cycling Expert made in Kenya for Kenyans."
-    if "atelier" in m: return "Dyto Atelier Group is company behind Dyto AI. Made in Kenya. General AI for Business, School, Cycling, Farming, Health, Life."
-    if "hello" in m or m.strip()=="hi" or "hey" in m: return "Hello "+n+"! I am Dyto AI V3. Try: Farming plan, Business idea, School help, Health plan, Training plan."
-    if any(x in m for x in ["farm","maize","poultry","chicken","cow","milk","tomato","onion","fish","tilapia","crop"]): return farm(m,n)
-    if any(x in m for x in ["business","marketing","sell","price","profit","money","shop","idea"]): return bus(m,n)
-    if any(x in m for x in ["school","math","english","essay","science","biology","chemistry","history","exam"]): return sch(m,n)
-    if any(x in m for x in ["health","weight","gym","sleep","stress","food","diet"]): return hea(m,n)
-    if any(x in m for x in ["code","python","app","website","phone","laptop","wifi","tech"]): return tech(m,n)
-    if any(x in m for x in ["bike","bicycle","cycling","cycle","ride","training","tire","tyre","race","cadence"]): return cyc(m,S)
-    return "Let me think, "+n+":\nYour Q: "+msg+"\nReasoning: 1 Understand, 2 Plan, 3 Act TODAY.\nTry: farming plan for maize, business idea 5000 KES, help with math. I give full plan."
+def brain(msg, st):
+    m = msg.lower().strip()
+    n = st.get("name") or "Denis"
+
+    if not m:
+        return "Hello " + n + "! How can I help you?"
+
+    if "hello" in m or m == "hi" or m == "hey":
+        return "Hello " + n + "! I am Dyto AI. How can I help?"
+
+    if "atelier" in m:
+        return (
+            "Dytø Atelier Group is the company behind Dyto AI, "
+            "building technology from Kenya for the world."
+        )
+
+    return DYTO.respond(msg, st)
+
+
 def main(page: ft.Page):
     page.title="Dyto AI"; page.theme_mode=ft.ThemeMode.DARK; page.padding=0; page.scroll=ft.ScrollMode.AUTO
     chat=ft.ListView(expand=True, spacing=8, auto_scroll=True, height=380)
@@ -197,7 +206,7 @@ def main(page: ft.Page):
         msg=inp.value.strip()
         if not msg: return
         if not S["pro"] and S["chats"]>=MAX: aa("10 free chats used today! Tomorrow or go PRO."); sub_panel.visible=True; page.update(); return
-        au(msg); inp.value=""; page.update(); r=brain(msg,S); aa(r); S["chats"]+=1; S["history"].append({"q":msg,"a":r}); save(S)
+        au(msg); inp.value=""; page.update(); r=brain(msg,S); MemoryManager.save_turn(S,msg,r); aa(r); S["chats"]+=1; S["history"].append({"q":msg,"a":r}); save(S)
         if not S["pro"]: status.value="FREE - "+str(MAX-S["chats"])+" chats left"
         page.update()
     def quick(t):
@@ -218,3 +227,4 @@ def main(page: ft.Page):
     bottom_bar=ft.Container(content=ft.Row([ft.Button("New Chat", on_click=new_chat), profile_btn, ft.Button("Voice", on_click=voice)]), padding=8, bgcolor="#111111")
     page.add(top_bar, sidebar, profile_panel, signup_panel, sub_panel, main_area, bottom_bar)
 ft.run(main, view=ft.AppView.WEB_BROWSER, assets_dir="assets")
+

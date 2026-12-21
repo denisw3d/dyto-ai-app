@@ -10,7 +10,7 @@ load_dotenv()
 class AIProvider:
     """Base interface for AI providers."""
 
-    def generate_response(self, message, system_prompt=None):
+    def generate_response(self, message, system_prompt=None, history=None):
         raise NotImplementedError
 
 
@@ -68,7 +68,7 @@ class GroqProvider(AIProvider):
 class LocalRuleProvider(AIProvider):
     """Fallback placeholder provider."""
 
-    def generate_response(self, message, system_prompt=None):
+    def generate_response(self, message, system_prompt=None, history=None):
         return (
             "Dyto AI's language model is currently unavailable. "
             "Please try again later."

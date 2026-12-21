@@ -25,7 +25,17 @@ class DytoOrchestrator:
         if not message or not message.strip():
             return "Hello! I am Dyto AI. How can I help you?"
 
-        m = message.lower()
+        m = message.lower().strip()
+
+        if (
+            m.startswith("remember that ")
+            or m.startswith("remember ")
+            or "what do you remember about me" in m
+            or m.startswith("forget that ")
+            or m in ("forget everything", "forget all my memories")
+ or m.startswith("update memory:")
+        ):
+            return self.general.respond(message, state)
 
         cycling_keywords = [
             "bicycle", "bike", "cycling", "cyclist",

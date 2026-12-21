@@ -48,6 +48,20 @@ class GeneralAssistant:
             deleted = MemoryManager.forget(state)
             return "Removed " + str(deleted) + " personal memories."
 
+        if m.startswith("update memory:"):
+            rest = message.split(":", 1)[1].strip()
+            if "->" not in rest:
+                return (
+                    "Use: update memory: old fact -> new fact"
+                )
+            old_fact, new_fact = rest.split("->", 1)
+            updated = MemoryManager.update_memory(
+                state, old_fact.strip(), new_fact.strip()
+            )
+            if updated:
+                return "Memory updated to: " + new_fact.strip()
+            return "I could not find that memory to update."
+
         if "who created" in m or "who built" in m:
             return (
                 "I was created by Denis Muimi, "
